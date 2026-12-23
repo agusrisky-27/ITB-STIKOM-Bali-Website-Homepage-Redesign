@@ -8,7 +8,7 @@ const { judul, tanggal, kategori, ringkasan, gambar } = berita.data;
 ---
 
 <article class:list={['berita', { 'berita-utama': utama }]} data-kategori={kategori}>
-  <Image src={gambar} alt="" width={utama ? 900 : 360} widths={utama ? [480, 900, 1300] : [240, 360, 600]} sizes={utama ? '(min-width: 60rem) 55vw, 100vw' : '(min-width: 40rem) 14rem, 7rem'} />
+  <Image style={`view-transition-name: foto-${berita.id}`} src={gambar} alt="" width={utama ? 900 : 360} widths={utama ? [480, 900, 1300] : [240, 360, 600]} sizes={utama ? '(min-width: 60rem) 55vw, 100vw' : '(min-width: 40rem) 14rem, 7rem'} />
   <div>
     <Judul><a href={`/berita/${berita.id}`}>{judul}</a></Judul>
     <p>{ringkasan}</p>

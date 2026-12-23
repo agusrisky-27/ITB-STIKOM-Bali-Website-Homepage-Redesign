@@ -27,7 +27,7 @@ const angka = [
   <section class="pembuka">
     <div class="wadah pembuka-isi">
       <div class="pembuka-teks">
-        <h1>Ayo daftar sekarang</h1>
+        <h1><span>Ayo</span> <span>daftar</span> <span>sekarang</span></h1>
         <p>
           Pendaftaran mahasiswa baru T.A. {TAHUN_AJARAN} dimulai {PENDAFTARAN_DIBUKA}. Kuliah di kampus ICT terbaik di Bali Nusra
           yang semua program studinya sudah terakreditasi B BAN-PT.
@@ -39,6 +39,7 @@ const angka = [
       </div>
       <div class="pembuka-gambar">
         <Api />
+        <div class="percik" aria-hidden="true">{Array.from({ length: 8 }, () => <i />)}</div>
         <Image src={sapa} alt="Stikoman, maskot ITB STIKOM Bali, mengacungkan jari" width={452} loading="eager" fetchpriority="high" />
       </div>
     </div>
@@ -123,6 +124,8 @@ const angka = [
 </Dasar>
 
 <script>
+  import { sorak } from '../scripts/gerak';
+
   const tombol = [...document.querySelectorAll<HTMLButtonElement>('.karier-pilihan button')];
   const prodi = [...document.querySelectorAll<HTMLElement>('.karier-prodi li')];
   const hasil = document.querySelector<HTMLElement>('.karier-hasil')!;
@@ -136,6 +139,7 @@ const angka = [
         li.classList.toggle('cocok', cocok.includes(li));
         li.classList.toggle('redup', pilih && !cocok.includes(li));
       }
+      if (pilih) sorak(document.querySelector('.karier-kepala img')!, cocok);
       hasil.textContent = pilih
         ? `${t.textContent}: ${cocok.map((li) => `${li.querySelector('span')!.textContent} ${li.querySelector('strong')!.textContent}`).join(' atau ')}`
         : '';

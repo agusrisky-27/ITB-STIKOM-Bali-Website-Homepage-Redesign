@@ -19,7 +19,7 @@ const { Content } = await render(b);
     <a class="tautan" href="/berita">Semua berita</a>
     <h1>{judul}</h1>
     <p class="berita-info"><time datetime={tanggal.toISOString().slice(0, 10)}>{tanggalPanjang(tanggal)}</time> <span>{kategoriBerita[kategori]}</span></p>
-    <Image class:list={['artikel-foto', { 'foto-tegak': gambar.height > gambar.width }]} src={gambar} {alt} widths={[480, 900, 1500]} sizes="(min-width: 64rem) 60rem, 100vw" loading="eager" />
+    <Image style={`view-transition-name: foto-${b.id}`} class:list={['artikel-foto', { 'foto-tegak': gambar.height > gambar.width }]} src={gambar} {alt} widths={[480, 900, 1500]} sizes="(min-width: 64rem) 60rem, 100vw" loading="eager" />
     <div class="prosa"><Content /></div>
   </article>
   <section class="wadah bagian">

@@ -97,8 +97,8 @@ h4 { font-size: 1.0625rem; font-weight: 700; }
 .pembuka h1 { font-size: clamp(3.5rem, 1.5rem + 8.2vw, 8.25rem); line-height: .9; letter-spacing: -.035em; font-weight: 850; }
 .pembuka-teks p { max-width: 34rem; margin-block: 1.5rem 2rem; font-size: 1.1875rem; line-height: 1.5; }
 .pembuka-gambar { position: relative; height: clamp(21rem, 85vw, 30rem); }
-.pembuka-gambar .api { position: absolute; left: 50%; top: 0; height: 128%; max-width: none; translate: -50% 0; }
-.pembuka-gambar img { position: absolute; left: 50%; bottom: -8%; height: 96%; width: auto; max-width: none; translate: -50% 0; }
+.pembuka-gambar .api { position: absolute; left: 50%; top: 0; height: 128%; max-width: none; translate: calc(-50% + var(--x, 0) * 2.5rem) 0; transition: translate .5s ease-out; }
+.pembuka-gambar img { position: absolute; left: 50%; bottom: -8%; height: 96%; width: auto; max-width: none; translate: calc(-50% + var(--x, 0) * -2rem) calc(var(--y, 0) * -1rem); transition: translate .35s ease-out; }
 @media (min-width: 60rem) {
   .pembuka-isi { grid-template-columns: 1.1fr 1fr; min-height: min(46rem, calc(100svh - 5rem)); }
   .pembuka-teks { padding-block: 4rem; }
@@ -106,14 +106,8 @@ h4 { font-size: 1.0625rem; font-weight: 700; }
   .pembuka-gambar .api { top: 4%; height: 132%; }
   .pembuka-gambar img { height: 92%; bottom: -7%; left: 54%; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .pembuka .api path { animation: nyala .9s cubic-bezier(.2, .9, .25, 1.08) backwards; }
-  .pembuka .api-r { animation-delay: .12s !important; }
-  .pembuka .api-y { animation-delay: .22s !important; }
-  .pembuka-gambar img { animation: muncul .7s .35s cubic-bezier(.2, .9, .25, 1.05) backwards; }
-  @keyframes nyala { from { transform: scale(.7, 0); } }
-  @keyframes muncul { from { transform: translateY(100%); } }
-}
+.pembuka h1 span { display: inline-block; }
+.percik { display: none; }
 
 /* Pemilih karier */
 .karier-kepala { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); margin-bottom: 2.25rem; }
@@ -292,3 +286,58 @@ h2 + .kontak { margin-top: 1.5rem; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Gerak */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: .4s; animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
+  .kepala { view-transition-name: kepala; }
+
+  .api path { animation: nyala .9s var(--tunda) cubic-bezier(.2, .9, .25, 1.08) backwards, goyang var(--tempo) calc(.9s + var(--tunda)) ease-in-out infinite; }
+  .api-b { --tunda: 0s; --tempo: 5.3s; }
+  .api-r { --tunda: .12s; --tempo: 3.7s; }
+  .api-y { --tunda: .22s; --tempo: 4.5s; }
+  @keyframes nyala { from { transform: scale(.7, 0); } }
+  @keyframes goyang { 30% { transform: skewX(-3deg) scaleY(1.035); } 65% { transform: skewX(2.5deg) scaleY(.98); } }
+
+  .pembuka-gambar img { animation: muncul .7s .35s cubic-bezier(.2, .9, .25, 1.05) backwards, ambang 5s 1.05s ease-in-out infinite; }
+  @keyframes muncul { from { transform: translateY(100%); } }
+  @keyframes ambang { 50% { transform: translateY(-2.5%) rotate(-1.5deg); } }
+
+  .pembuka h1 span { transform-origin: 0 100%; animation: kata .7s cubic-bezier(.2, .9, .25, 1.12) backwards; }
+  .pembuka h1 span:nth-child(2) { animation-delay: .1s; }
+  .pembuka h1 span:nth-child(3) { animation-delay: .2s; }
+  @keyframes kata { from { opacity: 0; transform: translateY(.7em) rotate(6deg); } }
+  .pembuka-teks :is(p, .tombol-baris) { animation: datang .6s .4s ease-out backwards; }
+  .pembuka-teks .tombol-baris { animation-delay: .52s; }
+  @keyframes datang { from { opacity: 0; transform: translateY(1rem); } }
+
+  .percik { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .percik i { position: absolute; bottom: 0; left: var(--kiri); width: var(--besar); aspect-ratio: 1; border-radius: 0 100% 50% 100%; background: var(--kuning); rotate: -45deg; opacity: 0; animation: percik var(--lama) var(--mulai) linear infinite; }
+  .percik i:nth-child(3n) { background: var(--merah); }
+  .percik i:nth-child(1) { --kiri: 18%; --besar: .9rem; --lama: 5.5s; --mulai: 1.2s; }
+  .percik i:nth-child(2) { --kiri: 30%; --besar: .55rem; --lama: 4.2s; --mulai: 2.6s; }
+  .percik i:nth-child(3) { --kiri: 24%; --besar: .7rem; --lama: 6.1s; --mulai: 3.4s; }
+  .percik i:nth-child(4) { --kiri: 44%; --besar: .5rem; --lama: 4.8s; --mulai: 1.7s; }
+  .percik i:nth-child(5) { --kiri: 70%; --besar: .8rem; --lama: 5.8s; --mulai: 2.1s; }
+  .percik i:nth-child(6) { --kiri: 80%; --besar: .55rem; --lama: 4.5s; --mulai: 3.9s; }
+  .percik i:nth-child(7) { --kiri: 62%; --besar: .6rem; --lama: 6.4s; --mulai: 4.4s; }
+  .percik i:nth-child(8) { --kiri: 88%; --besar: .45rem; --lama: 5.1s; --mulai: 1.4s; }
+  @keyframes percik {
+    0% { opacity: 0; translate: 0 0; }
+    15% { opacity: 1; }
+    50% { translate: 1.5rem -17rem; }
+    85% { opacity: .8; }
+    100% { opacity: 0; translate: -.5rem -34rem; scale: .3; }
+  }
+
+  .tombol, .karier-pilihan button, .saring button { transition: background-color .15s, scale .15s; }
+  :is(.tombol, .karier-pilihan button, .saring button):active { scale: .95; }
+  .kepala details[open] ul, .kepala nav.buka { animation: turun .22s ease-out; }
+  @keyframes turun { from { opacity: 0; transform: translateY(-.6rem); } }
+
+  .lipat { interpolate-size: allow-keywords; }
+  .lipat details::details-content { height: 0; overflow: clip; transition: height .3s ease-out, content-visibility .3s allow-discrete; }
+  .lipat details[open]::details-content { height: auto; }
+}
+@media screen { .tunggu { opacity: 0; } }
