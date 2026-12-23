@@ -1,0 +1,26 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+const jejak = [
+  ['2000', 'Awal gagasan', 'Berawal dari pertemuan para pemerhati, pencinta, dan praktisi pendidikan yaitu Prof. Dr. Made Bandem, M.A. (saat itu Rektor ISI Yogyakarta), Dr. Dadang Hermawan, Drs. Ida Bagus Dharmadiaksa, M.Si., Ak., dan Drs. Satria Dharma. Pertemuan ini dilandasi oleh kepedulian terhadap pesatnya perkembangan teknologi informasi dan komunikasi (TIK), sementara perguruan tinggi bidang TIK hingga jenjang sarjana belum tersedia di Bali.'],
+  ['20 Mei 2001', 'Pendirian yayasan', 'Didirikanlah Yayasan Widya Dharma Shanti sebagai badan penyelenggara perguruan tinggi swasta, sekaligus diajukannya izin pendirian Institut Teknologi dan Bisnis (ITB) STIKOM Bali kepada Direktorat Jenderal Pendidikan Tinggi Kementerian Pendidikan Nasional.'],
+  ['10 Agustus 2002', 'Izin operasional', 'Setelah melalui berbagai proses, usaha, dan doa, ITB STIKOM Bali resmi memperoleh izin operasional dengan nomor 157/D/O/2002. Pada tahap awal dibuka dua program studi yaitu Sistem Komputer (S1) dan Manajemen Informatika (D3).'],
+  ['2009', 'Pengembangan program studi', 'ITB STIKOM Bali kembali berkembang dengan membuka program studi baru yaitu Sistem Informasi (S1) sebagai upaya memperluas bidang keilmuan dan menjawab kebutuhan dunia industri.'],
+  ['Sekarang', 'Perguruan tinggi bertaraf internasional', 'Saat ini ITB STIKOM Bali telah berkembang menjadi perguruan tinggi bertaraf internasional yang dipercaya masyarakat, dengan jumlah mahasiswa aktif lebih dari 6.000 orang serta alumni hampir 4.000 orang (tahun 2015). Berbagai kerja sama dalam pelaksanaan Tri Dharma Perguruan Tinggi telah terjalin dengan instansi pemerintah, swasta, BUMN, BUMD, serta perguruan tinggi dalam dan luar negeri.'],
+];
+---
+
+<Dasar judul="Sejarah" deskripsi="Perjalanan berdirinya Institut Teknologi dan Bisnis STIKOM Bali.">
+  <JudulHalaman judul="Sejarah" pengantar="Perjalanan berdirinya Institut Teknologi dan Bisnis STIKOM Bali." />
+  <section class="wadah bagian">
+    <ol class="jejak">
+      {jejak.map(([waktu, judul, teks]) => (
+        <li>
+          <p class="jejak-waktu">{waktu}</p>
+          <div><h2>{judul}</h2><p>{teks}</p></div>
+        </li>
+      ))}
+    </ol>
+    <p class="penutup">Sejarah ITB STIKOM Bali menjadi fondasi kuat dalam membangun institusi pendidikan tinggi yang unggul, inovatif, dan berdaya saing global.</p>
+  </section>
+</Dasar>

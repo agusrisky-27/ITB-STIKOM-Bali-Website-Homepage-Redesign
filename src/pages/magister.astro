@@ -1,0 +1,31 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import Poin from '../components/Poin.astro';
+import { DAFTAR } from '../data/situs';
+---
+
+<Dasar judul="Magister Komputer (S2)" deskripsi="Program Pascasarjana Magister Komputer ITB STIKOM Bali.">
+  <JudulHalaman judul="Magister Komputer (S2)" pengantar="Program pascasarjana untuk lulusan yang unggul dalam teknologi informasi, riset, dan inovasi digital, serta mampu bersaing di tingkat nasional maupun internasional." />
+  <section class="wadah bagian dua">
+    <div class="prosa prosa-besar">
+      <p>Program Studi Magister Komputer (S2) ITB STIKOM Bali berfokus pada pengembangan keilmuan, penelitian, dan penerapan teknologi informasi lanjutan, khususnya pada bidang sistem cerdas, data science, dan pengembangan sistem informasi strategis.</p>
+      <a class="tombol" href={DAFTAR}>Daftar sekarang</a>
+    </div>
+    <div class="prosa">
+      <h2>Visi</h2>
+      <p>Menjadi program studi magister unggulan dalam pengembangan dan penerapan teknologi komputer yang berdaya saing global.</p>
+      <h2>Misi</h2>
+      <p>Menyelenggarakan pendidikan, penelitian, dan pengabdian kepada masyarakat berbasis teknologi informasi dan inovasi digital.</p>
+    </div>
+  </section>
+  <section class="wadah bagian bagian-rapat">
+    <h2>Profil lulusan</h2>
+    <Poin isi={[
+      ['Akademisi dan peneliti', 'Mampu melakukan penelitian dan publikasi ilmiah di bidang TI.'],
+      ['Praktisi TI', 'Ahli dalam perancangan dan pengembangan sistem berbasis teknologi.'],
+      ['IT Consultant', 'Memberikan solusi strategis berbasis teknologi informasi.'],
+      ['Data dan AI Specialist', 'Berkompeten dalam pengolahan data dan sistem cerdas.'],
+    ]} />
+  </section>
+</Dasar>

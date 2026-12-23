@@ -1,0 +1,31 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import Poin from '../components/Poin.astro';
+---
+
+<Dasar judul="Badan Eksekutif Mahasiswa" deskripsi="Organisasi eksekutif kemahasiswaan ITB STIKOM Bali.">
+  <JudulHalaman judul="Badan Eksekutif Mahasiswa" pengantar="Lembaga eksekutif kemahasiswaan yang melaksanakan program kerja, menyalurkan aspirasi mahasiswa, serta mengoordinasikan kegiatan kemahasiswaan di ITB STIKOM Bali." />
+  <section class="wadah bagian">
+    <h2>Fungsi dan peran</h2>
+    <Poin isi={[
+      ['Pelaksana program', 'Melaksanakan program kerja kemahasiswaan secara terencana.'],
+      ['Penyalur aspirasi', 'Menjadi penghubung aspirasi mahasiswa dengan pihak kampus.'],
+      ['Pengembang kreativitas', 'Mendorong inovasi, kreativitas, dan potensi mahasiswa.'],
+      ['Pembinaan mahasiswa', 'Membentuk karakter dan kepemimpinan mahasiswa.'],
+      ['Koordinator kegiatan', 'Mengoordinasikan UKM dan kegiatan kemahasiswaan.'],
+      ['Representasi kampus', 'Mewakili mahasiswa dalam kegiatan internal dan eksternal.'],
+    ]} />
+  </section>
+  <section class="wadah bagian bagian-rapat">
+    <h2>Struktur organisasi</h2>
+    <Poin isi={[
+      ['Presiden Mahasiswa', 'Pemimpin dan penanggung jawab utama BEM.'],
+      ['Wakil Presiden', 'Membantu dan menggantikan Presiden Mahasiswa.'],
+      ['Sekretaris Jenderal', 'Mengelola administrasi dan dokumentasi organisasi.'],
+      ['Bendahara Umum', 'Mengelola keuangan organisasi secara transparan.'],
+      ['Departemen', 'Menjalankan program kerja sesuai bidang masing-masing.'],
+      ['Anggota BEM', 'Berperan aktif dalam pelaksanaan kegiatan.'],
+    ]} />
+  </section>
+</Dasar>

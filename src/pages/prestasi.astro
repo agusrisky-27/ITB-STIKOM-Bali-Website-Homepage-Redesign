@@ -1,0 +1,26 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import Poin from '../components/Poin.astro';
+---
+
+<Dasar judul="Prestasi" deskripsi="Capaian dan pengakuan atas kualitas ITB STIKOM Bali.">
+  <JudulHalaman judul="Prestasi" pengantar="Capaian dan pengakuan atas kualitas ITB STIKOM Bali." />
+  <section class="wadah bagian">
+    <ul class="gelar">
+      <li><strong>3 kali berturut-turut</strong> Kampus Tercerdas</li>
+      <li><strong>4 kali berturut-turut</strong> Best Brand Campus</li>
+    </ul>
+    <Poin isi={[
+      ['Akreditasi B seluruh prodi', 'Satu-satunya perguruan tinggi di Bali dan Nusa Tenggara yang memiliki Akreditasi B untuk seluruh program studi.'],
+      ['Hibah penelitian', 'Menjadi pemenang hibah penelitian dosen terbanyak di wilayah Bali dan Nusa Tenggara.'],
+      ['Mahakarya Indonesia', 'Meraih penghargaan Mahakarya Indonesia sebagai The Best Education of The Year.'],
+      ['Best Leading Education', 'Mendapatkan penghargaan sebagai Best Leading Education.'],
+      ['Konferensi internasional', 'Menjadi penyelenggara konferensi internasional dalam bidang teknologi dan pendidikan.'],
+      ['Karya mahasiswa', 'Menghasilkan berbagai karya mahasiswa di bidang robotik dan inovasi teknologi (ICA).'],
+      ['Hak paten', 'Memiliki hak paten atas berbagai karya cipta hasil inovasi sivitas akademika.'],
+      ['Asean Skill Competition', 'Terpilih mewakili Bali dalam ajang Asean Skill Competition.'],
+    ]} />
+    <p class="penutup">Seluruh prestasi dan penghargaan ini mencerminkan komitmen ITB STIKOM Bali dalam menghadirkan pendidikan tinggi yang unggul, inovatif, dan berdaya saing global.</p>
+  </section>
+</Dasar>

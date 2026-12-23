@@ -1,0 +1,27 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import AjakanDaftar from '../components/AjakanDaftar.astro';
+import { DAFTAR, PENDAFTARAN_DIBUKA, TAHUN_AJARAN, kontak } from '../data/situs';
+---
+
+<Dasar judul="Info pendaftaran" deskripsi="Persyaratan dan alur pendaftaran mahasiswa baru ITB STIKOM Bali.">
+  <JudulHalaman judul="Info pendaftaran" pengantar={`Pendaftaran mahasiswa baru T.A. ${TAHUN_AJARAN} dimulai ${PENDAFTARAN_DIBUKA}.`} />
+  <section class="wadah bagian dua">
+    <div class="prosa prosa-besar">
+      <p>Pendaftaran dilakukan secara online melalui sistem pendaftaran resmi ITB STIKOM Bali, atau dengan datang langsung ke kampus di {kontak.alamat}.</p>
+      <a class="tombol" href={DAFTAR}>Buka pendaftaran online</a>
+    </div>
+    <div class="prosa">
+      <h2>Dokumen yang disiapkan</h2>
+      <ul>
+        <li>Formulir pendaftaran</li>
+        <li>Ijazah</li>
+        <li>Transkrip nilai</li>
+        <li>Pas foto</li>
+      </ul>
+      <p>Belum yakin memilih jurusan? <a href="/program-studi">Lihat program studi</a> atau <a href="/kontak">tanyakan ke kami</a>.</p>
+    </div>
+  </section>
+  <AjakanDaftar />
+</Dasar>

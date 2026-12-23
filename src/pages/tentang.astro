@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import Poin from '../components/Poin.astro';
+import kampus from '../assets/kampus.jpg';
+---
+
+<Dasar judul="Tentang kami" deskripsi="Mengenal lebih dekat ITB STIKOM Bali sebagai kampus teknologi dan bisnis.">
+  <JudulHalaman judul="Tentang kami" pengantar="Mengenal lebih dekat ITB STIKOM Bali sebagai kampus teknologi dan bisnis." />
+  <section class="wadah bagian dua">
+    <div class="prosa prosa-besar">
+      <p>
+        Institut Teknologi dan Bisnis STIKOM Bali merupakan perguruan tinggi yang berfokus pada pengembangan teknologi informasi dan
+        bisnis digital. Kami berkomitmen mencetak lulusan yang kompeten, berkarakter, serta siap bersaing di era global dan transformasi digital.
+      </p>
+      <p>
+        Dengan kurikulum berbasis industri, tenaga pengajar profesional, serta fasilitas modern, ITB STIKOM Bali menjadi pilihan tepat
+        bagi generasi muda yang ingin unggul di bidang teknologi.
+      </p>
+    </div>
+    <Image class="foto" src={kampus} alt="Gedung kampus ITB STIKOM Bali di Renon" widths={[480, 800, 1360]} sizes="(min-width: 60rem) 45vw, 100vw" />
+  </section>
+  <section class="wadah bagian bagian-rapat">
+    <h2>Nilai unggul kami</h2>
+    <Poin isi={[
+      ['Berbasis teknologi', 'Pendidikan berorientasi teknologi informasi dan digitalisasi.'],
+      ['Lulusan berkualitas', 'Mencetak lulusan siap kerja dan siap bersaing secara global.'],
+      ['Kerja sama industri', 'Didukung kerja sama dengan industri dan institusi nasional.'],
+    ]} />
+  </section>
+</Dasar>

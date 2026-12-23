@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Dasar from '../../layouts/Dasar.astro';
+import JudulHalaman from '../../components/JudulHalaman.astro';
+import BarisBerita from '../../components/BarisBerita.astro';
+import { kategoriBerita } from '../../data/situs';
+const berita = (await getCollection('berita')).sort((a, b) => +b.data.tanggal - +a.data.tanggal);
+const saring = [['', 'Semua'], ...Object.entries(kategoriBerita)];
+---
+
+<Dasar judul="Berita dan pengumuman" deskripsi="Kabar terkini dari ITB STIKOM Bali.">
+  <JudulHalaman judul="Berita dan pengumuman" pengantar="Kabar terkini dari ITB STIKOM Bali." />
+  <section class="wadah bagian">
+    <div class="saring" role="group" aria-label="Saring berita menurut kategori">
+      {saring.map(([k, nama]) => <button type="button" data-saring={k} aria-pressed={String(k === '')}>{nama}</button>)}
+    </div>
+    <div class="berita-daftar">
+      {berita.map((b) => <BarisBerita berita={b} level="h2" />)}
+    </div>
+  </section>
+</Dasar>
+
+<script>
+  const tombol = document.querySelectorAll<HTMLButtonElement>('[data-saring]');
+  tombol.forEach((t) =>
+    t.addEventListener('click', () => {
+      tombol.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+      document.querySelectorAll<HTMLElement>('.berita').forEach((b) => {
+        b.hidden = !!t.dataset.saring && b.dataset.kategori !== t.dataset.saring;
+      });
+    }),
+  );
+</script>

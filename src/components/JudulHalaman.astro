@@ -1,0 +1,27 @@
+---
+import Api from './Api.astro';
+import { menu } from '../data/situs';
+interface Props { judul: string; pengantar?: string }
+const { judul, pengantar } = Astro.props;
+const kini = Astro.url.pathname.replace(/\.html$/, '');
+const grup = menu.find((m) => m.isi.some(([, h]) => h === kini));
+---
+
+<div class="judul-halaman">
+  <div class="wadah">
+    <h1>{judul}</h1>
+    {pengantar && <p>{pengantar}</p>}
+  </div>
+  <Api />
+</div>
+{
+  grup && (
+    <nav class="saudara" aria-label={grup.nama}>
+      <ul class="wadah">
+        {grup.isi.map(([nama, href]) => (
+          <li><a href={href} aria-current={href === kini ? 'page' : undefined}>{nama}</a></li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

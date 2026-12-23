@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Dasar from '../layouts/Dasar.astro';
+import Api from '../components/Api.astro';
+import AjakanDaftar from '../components/AjakanDaftar.astro';
+import BarisBerita from '../components/BarisBerita.astro';
+import sapa from '../assets/stikoman-sapa.png';
+import pikir from '../assets/stikoman-pikir.png';
+import kampus from '../assets/kampus.jpg';
+import help from '../assets/help-university.jpg';
+import dnu from '../assets/dnu-china.jpg';
+import { DAFTAR, PENDAFTARAN_DIBUKA, TAHUN_AJARAN, fakultas } from '../data/situs';
+
+const prodi = fakultas.flatMap((f) => f.prodi);
+const karier = [...new Set(prodi.flatMap((p) => p.karier))].sort((a, b) => a.localeCompare(b));
+const berita = (await getCollection('berita')).sort((a, b) => +b.data.tanggal - +a.data.tanggal).slice(0, 5);
+const angka = [
+  ['5.000+', 'mahasiswa aktif'],
+  ['10.000+', 'alumni'],
+  ['200+', 'mitra industri'],
+  ['100%', 'program studi terakreditasi B'],
+];
+---
+
+<Dasar judul="Beranda" deskripsi={`Pendaftaran mahasiswa baru ITB STIKOM Bali T.A. ${TAHUN_AJARAN}. Kampus teknologi dan bisnis di Renon, Denpasar.`}>
+  <section class="pembuka">
+    <div class="wadah pembuka-isi">
+      <div class="pembuka-teks">
+        <h1>Ayo daftar sekarang</h1>
+        <p>
+          Pendaftaran mahasiswa baru T.A. {TAHUN_AJARAN} dimulai {PENDAFTARAN_DIBUKA}. Kuliah di kampus ICT terbaik di Bali Nusra
+          yang semua program studinya sudah terakreditasi B BAN-PT.
+        </p>
+        <div class="tombol-baris">
+          <a class="tombol" href={DAFTAR}>Daftar sekarang</a>
+          <a class="tombol tombol-garis" href="/infopendaftaran">Info pendaftaran</a>
+        </div>
+      </div>
+      <div class="pembuka-gambar">
+        <Api />
+        <Image src={sapa} alt="Stikoman, maskot ITB STIKOM Bali, mengacungkan jari" width={452} loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wadah bagian karier">
+    <div class="karier-kepala">
+      <Image src={pikir} alt="" width={200} />
+      <div>
+        <h2>Nanti mau kerja jadi apa?</h2>
+        <p>Pilih pekerjaan yang Anda minati, lalu lihat program studi yang mengarah ke sana.</p>
+      </div>
+    </div>
+    <div class="karier-isi">
+      <div>
+        <div class="karier-pilihan" role="group" aria-label="Pilihan pekerjaan">
+          {karier.map((k) => <button type="button" aria-pressed="false">{k}</button>)}
+        </div>
+        <p class="karier-hasil" role="status"></p>
+      </div>
+      <ul class="karier-prodi">
+        {
+          prodi.map((p) => (
+            <li data-karier={p.karier.join('|')}>
+              <a href={`/program-studi#${p.id}`}>
+                <strong>{p.nama}</strong>
+                <span>{p.jenjang}</span>
+                <small>{p.dipelajari.join(', ')}</small>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sekilas">
+    <Image class="sekilas-foto" src={kampus} alt="Gedung kampus ITB STIKOM Bali di Renon" widths={[600, 1000, 1360]} sizes="(min-width: 60rem) 50vw, 100vw" />
+    <div class="sekilas-teks">
+      <h2>Sekilas tentang ITB STIKOM Bali</h2>
+      <p>
+        Berawal dari visi para pemerhati dan praktisi pendidikan, ITB STIKOM Bali telah tumbuh menjadi perguruan tinggi teknologi dan
+        bisnis terkemuka di Bali dan Nusa Tenggara. Kami berdedikasi untuk mencetak lulusan yang kompeten dan siap bersaing di era digital.
+      </p>
+      <ul class="angka">
+        {angka.map(([n, t]) => <li><strong>{n}</strong> {t}</li>)}
+      </ul>
+      <a class="tautan" href="/tentang">Baca tentang kami</a>
+    </div>
+  </section>
+
+  <section class="wadah bagian">
+    <div class="bagian-kepala">
+      <h2>Satu kuliah, dua gelar</h2>
+      <p>Raih dua gelar sekaligus lewat program Dual Degree bersama universitas mitra di Malaysia dan China.</p>
+    </div>
+    <div class="ganda">
+      <a href="https://inter.dd.stikom-bali.ac.id/help.html">
+        <Image src={help} alt="" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 50vw, 100vw" />
+        <strong>HELP University, Malaysia</strong>
+        <span>Bachelor of Information Technology (BIT) + S.Kom</span>
+      </a>
+      <a href="https://inter.dd.stikom-bali.ac.id/dnui.html">
+        <Image src={dnu} alt="" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 50vw, 100vw" />
+        <strong>Dalian Neusoft University, China</strong>
+        <span>Bachelor of Management (B.M) + S.Bns</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wadah bagian bagian-rapat">
+    <div class="bagian-kepala">
+      <h2>Berita terbaru</h2>
+      <a class="tautan" href="/berita">Lihat semua berita</a>
+    </div>
+    <div class="berita-muka">
+      {berita.map((b, i) => <BarisBerita berita={b} utama={i === 0} />)}
+    </div>
+  </section>
+
+  <AjakanDaftar />
+</Dasar>
+
+<script>
+  const tombol = [...document.querySelectorAll<HTMLButtonElement>('.karier-pilihan button')];
+  const prodi = [...document.querySelectorAll<HTMLElement>('.karier-prodi li')];
+  const hasil = document.querySelector<HTMLElement>('.karier-hasil')!;
+
+  for (const t of tombol) {
+    t.addEventListener('click', () => {
+      const pilih = t.getAttribute('aria-pressed') !== 'true';
+      for (const x of tombol) x.setAttribute('aria-pressed', String(x === t && pilih));
+      const cocok = prodi.filter((li) => pilih && li.dataset.karier!.split('|').includes(t.textContent!));
+      for (const li of prodi) {
+        li.classList.toggle('cocok', cocok.includes(li));
+        li.classList.toggle('redup', pilih && !cocok.includes(li));
+      }
+      hasil.textContent = pilih
+        ? `${t.textContent}: ${cocok.map((li) => `${li.querySelector('span')!.textContent} ${li.querySelector('strong')!.textContent}`).join(' atau ')}`
+        : '';
+    });
+  }
+</script>

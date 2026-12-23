@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { DAFTAR, menu } from '../data/situs';
+const kini = Astro.url.pathname.replace(/\.html$/, '');
+const status = (href: string) => (kini === href ? 'page' : undefined);
+---
+
+<header class="kepala">
+  <div class="wadah kepala-isi">
+    <a href="/" class="kepala-logo"><Image src={logo} alt="ITB STIKOM Bali, halaman utama" height={64} densities={[1, 2]} loading="eager" /></a>
+    <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Utama">
+      {
+        menu.map((m) => (
+          <details name="menu">
+            <summary class:list={{ aktif: m.isi.some(([, h]) => h === kini) }}>{m.nama}</summary>
+            <ul>
+              {m.isi.map(([nama, href]) => (
+                <li><a href={href} aria-current={status(href)}>{nama}</a></li>
+              ))}
+            </ul>
+          </details>
+        ))
+      }
+      <a class="menu-tautan" href="/berita" aria-current={status('/berita')}>Berita</a>
+      <a class="menu-tautan" href="/kontak" aria-current={status('/kontak')}>Kontak</a>
+      <a class="tombol" href={DAFTAR}>Daftar sekarang</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('#menu')!;
+  const tombol = document.querySelector<HTMLButtonElement>('.tombol-menu')!;
+  const laci = (buka: boolean) => {
+    nav.classList.toggle('buka', buka);
+    tombol.setAttribute('aria-expanded', String(buka));
+    tombol.textContent = buka ? 'Tutup' : 'Menu';
+  };
+  const tutupSub = () => nav.querySelectorAll('details[open]').forEach((d) => d.removeAttribute('open'));
+
+  tombol.addEventListener('click', () => laci(!nav.classList.contains('buka')));
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target as Node)) tutupSub();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const terbuka = nav.querySelector<HTMLDetailsElement>('details[open]');
+    if (terbuka) {
+      tutupSub();
+      terbuka.querySelector('summary')!.focus();
+    } else if (nav.classList.contains('buka')) {
+      laci(false);
+      tombol.focus();
+    }
+  });
+</script>

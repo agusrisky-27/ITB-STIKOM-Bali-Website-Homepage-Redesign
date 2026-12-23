@@ -1,0 +1,19 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import Poin from '../components/Poin.astro';
+---
+
+<Dasar judul="Tujuan" deskripsi="Arah pengembangan Institut Teknologi dan Bisnis STIKOM Bali.">
+  <JudulHalaman judul="Tujuan" pengantar="Arah pengembangan Institut Teknologi dan Bisnis STIKOM Bali." />
+  <section class="wadah bagian">
+    <Poin isi={[
+      ['Pendidikan ICT', 'Meningkatkan kualitas dan relevansi pendidikan di bidang Information and Communication Technology (ICT).'],
+      ['Penelitian dan pengabdian', 'Meningkatkan kualitas dan kuantitas penelitian serta pengabdian kepada masyarakat di bidang ICT.'],
+      ['Karakter dan toleransi', 'Menumbuhkan sikap toleransi, kemampuan kerja sama, semangat kepribadian bangsa, serta kedisiplinan di kalangan civitas akademika dan masyarakat.'],
+      ['Pengelolaan institusi', 'Mengembangkan pengelolaan ITB STIKOM Bali yang efisien dan produktif, didukung sarana dan prasarana yang memadai dan bermutu.'],
+      ['Jaringan kerja sama', 'Mengembangkan jaringan kerja sama dengan civitas akademika, alumni, industri, dan masyarakat luas.'],
+    ]} />
+    <p class="penutup">Seluruh tujuan ini menjadi dasar dalam penyelenggaraan pendidikan, penelitian, serta pengabdian kepada masyarakat di ITB STIKOM Bali.</p>
+  </section>
+</Dasar>

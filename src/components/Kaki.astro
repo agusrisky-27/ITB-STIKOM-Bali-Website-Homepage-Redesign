@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-putih.png';
+import { kontak, menu, sosial } from '../data/situs';
+---
+
+<footer class="kaki">
+  <div class="wadah kaki-isi">
+    <div class="kaki-kampus">
+      <Image src={logo} alt="Institut Teknologi dan Bisnis STIKOM Bali" width={130} />
+      <address>
+        {kontak.alamat}<br />
+        <a href="tel:+62361244445">{kontak.telepon}</a><br />
+        <a href={`mailto:${kontak.email}`}>{kontak.email}</a>
+      </address>
+    </div>
+    {
+      menu.map((m) => (
+        <div>
+          <h2>{m.nama}</h2>
+          <ul>{m.isi.map(([nama, href]) => <li><a href={href}>{nama}</a></li>)}</ul>
+        </div>
+      ))
+    }
+    <div>
+      <h2>Ikuti kami</h2>
+      <ul>{sosial.map(([nama, href]) => <li><a href={href}>{nama}</a></li>)}</ul>
+    </div>
+  </div>
+  <p class="wadah kaki-hak">© 2026 ITB STIKOM Bali</p>
+</footer>

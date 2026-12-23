@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import AjakanDaftar from '../components/AjakanDaftar.astro';
+import help from '../assets/help-university.jpg';
+import dnu from '../assets/dnu-china.jpg';
+import { fakultas } from '../data/situs';
+---
+
+<Dasar judul="Program studi" deskripsi="Lima program studi S1 dan D3 ITB STIKOM Bali, semuanya terakreditasi B oleh BAN-PT.">
+  <JudulHalaman judul="Program studi" pengantar="Dirancang untuk mempersiapkan lulusan yang kompeten dan siap bersaing di era digital. Semua program studi kami telah terakreditasi B oleh BAN-PT." />
+  {
+    fakultas.map((f) => (
+      <section class="wadah bagian" id={f.id}>
+        <div class="bagian-kepala">
+          <h2>{f.nama}</h2>
+          <p>{f.deskripsi}</p>
+        </div>
+        {f.prodi.map((p) => (
+          <article class="prodi" id={p.id}>
+            <div>
+              <h3>{p.nama}</h3>
+              <p class="prodi-jenjang">{p.jenjang}, akreditasi B</p>
+            </div>
+            <div>
+              <p>{p.deskripsi}</p>
+              <a class="tautan" href={p.situs}>Buka situs prodi {p.nama}</a>
+            </div>
+            <div>
+              <h4>Yang dipelajari</h4>
+              <ul>{p.dipelajari.map((x) => <li>{x}</li>)}</ul>
+            </div>
+            <div>
+              <h4>Prospek karier</h4>
+              <ul>{p.karier.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </section>
+    ))
+  }
+  <section class="wadah bagian" id="dual-degree">
+    <div class="bagian-kepala">
+      <h2>Program Dual Degree</h2>
+      <p>Raih dua gelar sekaligus melalui kerja sama dengan universitas ternama. Informasi lengkap di <a href="https://inter.dd.stikom-bali.ac.id/">situs International Dual Degree</a>.</p>
+    </div>
+    <div class="ganda">
+      <a href="https://inter.dd.stikom-bali.ac.id/help.html">
+        <Image src={help} alt="" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 50vw, 100vw" />
+        <strong>HELP University, Malaysia</strong>
+        <span>Bachelor of Information Technology (BIT) + S.Kom</span>
+      </a>
+      <a href="https://inter.dd.stikom-bali.ac.id/dnui.html">
+        <Image src={dnu} alt="" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 50vw, 100vw" />
+        <strong>Dalian Neusoft University, China</strong>
+        <span>Bachelor of Management (B.M) + S.Bns</span>
+      </a>
+    </div>
+  </section>
+  <AjakanDaftar />
+</Dasar>

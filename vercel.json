@@ -1,8 +1,22 @@
 {
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/home.html"
-    }
+  "framework": "astro",
+  "buildCommand": "astro build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/home(\\.html)?", "destination": "/", "permanent": true },
+    { "source": "/visi&misi(\\.html)?", "destination": "/visi-misi", "permanent": true },
+    { "source": "/program-studi2(\\.html)?", "destination": "/program-studi#bisnis-vokasi", "permanent": true },
+    { "source": "/berita&pengumuman2?(\\.html)?", "destination": "/berita", "permanent": true },
+    { "source": "/berita-detail-1(\\.html)?", "destination": "/berita/benchmarking-iahn-mpu-kuturan", "permanent": true },
+    { "source": "/berita-detail-2(\\.html)?", "destination": "/berita/himatography-presslist-15", "permanent": true },
+    { "source": "/berita-detail-3(\\.html)?", "destination": "/berita/natal-pmk-2025", "permanent": true },
+    { "source": "/berita-detail-4(\\.html)?", "destination": "/berita/himatography-face-of-local-hero", "permanent": true },
+    { "source": "/berita-detail-5(\\.html)?", "destination": "/berita/charity-night-2025", "permanent": true },
+    { "source": "/berita-detail-6(\\.html)?", "destination": "/berita/workshop-ai-smk-ti-bali-global", "permanent": true },
+    { "source": "/berita-detail-7(\\.html)?", "destination": "/berita/futsal-undiknas-cup-6", "permanent": true },
+    { "source": "/berita-detail-8(\\.html)?", "destination": "/berita/pagelaran-akhir-tahun-tari", "permanent": true },
+    { "source": "/berita-detail-9(\\.html)?", "destination": "/berita/musang-multimedia-2025", "permanent": true }
   ]
 }

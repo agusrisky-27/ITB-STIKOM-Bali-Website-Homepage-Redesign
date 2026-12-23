@@ -1,0 +1,25 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import Poin from '../components/Poin.astro';
+---
+
+<Dasar judul="Visi dan misi" deskripsi="Arah dan komitmen Institut Teknologi dan Bisnis STIKOM Bali.">
+  <JudulHalaman judul="Visi dan misi" pengantar="Arah dan komitmen Institut Teknologi dan Bisnis STIKOM Bali." />
+  <section class="wadah bagian">
+    <h2>Visi</h2>
+    <p class="pernyataan">Menjadi perguruan tinggi unggulan dan berkualitas internasional di bidang ilmu pengetahuan, teknologi, dan seni.</p>
+  </section>
+  <section class="wadah bagian bagian-rapat">
+    <h2>Misi</h2>
+    <Poin isi={[
+      ['Tri Dharma', 'Melaksanakan Tri Dharma Perguruan Tinggi secara profesional dan berkualitas.'],
+      ['Pengembangan ilmu', 'Berperan secara aktif dalam pengembangan di bidang ilmu pengetahuan, teknologi, dan seni.'],
+      ['Manfaat sosial', 'Memberikan manfaat sebesar-besarnya kepada masyarakat sekitar, regional, dan nasional melalui penerapan IPTEKS.'],
+      ['Kerja sama', 'Menjalin kerja sama dengan berbagai pihak dalam dan luar negeri untuk pengembangan dan peningkatan kualitas institusi.'],
+      ['Warga kampus', 'Menjadi wadah yang dibanggakan serta memberikan rasa nyaman bagi seluruh warga kampus.'],
+      ['Tata kelola', 'Melaksanakan tata pamong yang baik berdasarkan prinsip transparansi, akuntabilitas, tanggung jawab, kemandirian, dan keadilan.'],
+    ]} />
+    <p class="penutup">Seluruh visi dan misi ini menjadi dasar pengembangan institusi dalam menjalankan pendidikan, penelitian, dan pengabdian kepada masyarakat.</p>
+  </section>
+</Dasar>

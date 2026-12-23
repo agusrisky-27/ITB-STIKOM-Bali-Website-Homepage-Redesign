@@ -1,0 +1,31 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import Poin from '../components/Poin.astro';
+---
+
+<Dasar judul="Dewan Perwakilan Mahasiswa" deskripsi="Wadah aspirasi dan pengawasan organisasi kemahasiswaan ITB STIKOM Bali.">
+  <JudulHalaman judul="Dewan Perwakilan Mahasiswa" pengantar="Lembaga legislatif mahasiswa yang berperan sebagai penyalur aspirasi, pengawas, serta mitra strategis BEM dalam mewujudkan tata kelola organisasi yang demokratis dan berintegritas." />
+  <section class="wadah bagian">
+    <h2>Fungsi dan peran</h2>
+    <Poin isi={[
+      ['Penyalur aspirasi', 'Menampung, mengolah, dan menyalurkan aspirasi mahasiswa kepada pihak terkait secara demokratis dan bertanggung jawab.'],
+      ['Legislasi', 'Menyusun, membahas, dan menetapkan peraturan serta ketetapan organisasi kemahasiswaan.'],
+      ['Pengawasan', 'Mengawasi kinerja Badan Eksekutif Mahasiswa (BEM) agar berjalan sesuai dengan peraturan yang berlaku.'],
+      ['Representasi mahasiswa', 'Mewakili mahasiswa dalam forum resmi kemahasiswaan di tingkat internal maupun eksternal kampus.'],
+      ['Mediasi', 'Menjadi mediator dalam penyelesaian permasalahan organisasi kemahasiswaan secara adil dan objektif.'],
+      ['Penjaga demokrasi', 'Menjaga dan menegakkan nilai-nilai demokrasi, transparansi, dan akuntabilitas dalam kehidupan kampus.'],
+    ]} />
+  </section>
+  <section class="wadah bagian bagian-rapat">
+    <h2>Struktur organisasi</h2>
+    <Poin isi={[
+      ['Ketua DPM', 'Memimpin dan mengoordinasikan seluruh kegiatan Dewan Perwakilan Mahasiswa.'],
+      ['Wakil Ketua', 'Membantu ketua dalam menjalankan tugas serta menggantikan ketua apabila berhalangan.'],
+      ['Sekretaris', 'Mengelola administrasi, dokumentasi, dan surat-menyurat organisasi.'],
+      ['Bendahara', 'Mengelola keuangan organisasi secara transparan, akuntabel, dan bertanggung jawab.'],
+      ['Anggota DPM', 'Perwakilan mahasiswa dari berbagai program studi yang berperan aktif dalam fungsi legislatif dan pengawasan.'],
+    ]} />
+    <p class="penutup">DPM hadir untuk menjaga transparansi, akuntabilitas, dan aspirasi mahasiswa demi terciptanya kehidupan kampus yang harmonis dan demokratis.</p>
+  </section>
+</Dasar>

@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { kategoriBerita, tanggalPanjang } from '../data/situs';
+interface Props { berita: CollectionEntry<'berita'>; utama?: boolean; level?: 'h2' | 'h3' }
+const { berita, utama = false, level: Judul = 'h3' } = Astro.props;
+const { judul, tanggal, kategori, ringkasan, gambar } = berita.data;
+---
+
+<article class:list={['berita', { 'berita-utama': utama }]} data-kategori={kategori}>
+  <Image src={gambar} alt="" width={utama ? 900 : 360} widths={utama ? [480, 900, 1300] : [240, 360, 600]} sizes={utama ? '(min-width: 60rem) 55vw, 100vw' : '(min-width: 40rem) 14rem, 7rem'} />
+  <div>
+    <Judul><a href={`/berita/${berita.id}`}>{judul}</a></Judul>
+    <p>{ringkasan}</p>
+    <p class="berita-info"><time datetime={tanggal.toISOString().slice(0, 10)}>{tanggalPanjang(tanggal)}</time> <span>{kategoriBerita[kategori]}</span></p>
+  </div>
+</article>

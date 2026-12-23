@@ -1,0 +1,70 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import { kontak } from '../data/situs';
+const tanya = [
+  ['Bagaimana cara mendaftar di ITB STIKOM Bali?', 'Pendaftaran dapat dilakukan secara online melalui website PMB ITB STIKOM Bali atau datang langsung ke kampus. Anda perlu melengkapi formulir pendaftaran dan menyerahkan dokumen yang diperlukan seperti ijazah, transkrip nilai, dan pas foto.'],
+  ['Apakah tersedia program beasiswa?', 'Ya, ITB STIKOM Bali menyediakan berbagai program beasiswa seperti beasiswa prestasi akademik, beasiswa non-akademik, dan beasiswa kerja sama dengan pihak luar. Informasi lengkap dapat diperoleh di bagian kemahasiswaan.'],
+  ['Berapa lama waktu studi untuk program S1?', 'Program S1 di ITB STIKOM Bali ditempuh dalam waktu 4 tahun atau 8 semester. Mahasiswa dapat menyelesaikan studi lebih cepat atau lebih lama tergantung kemampuan masing-masing, dengan maksimal masa studi 7 tahun.'],
+  ['Apa saja fasilitas yang tersedia di kampus?', 'ITB STIKOM Bali dilengkapi dengan berbagai fasilitas modern seperti laboratorium komputer, perpustakaan digital, ruang multimedia, wifi area, kantin, lapangan olahraga, dan ruang-ruang kuliah ber-AC.'],
+];
+const peta = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.1826614446796!2d115.23213931478246!3d-8.673830893789594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd2409b0e5e80db%3A0xe27334e8ccb9b62a!2sInstitut%20Teknologi%20dan%20Bisnis%20STIKOM%20Bali!5e0!3m2!1sid!2sid!4v1234567890123!5m2!1sid!2sid';
+---
+
+<Dasar judul="Kontak" deskripsi="Alamat, telepon, email, dan jam operasional ITB STIKOM Bali.">
+  <JudulHalaman judul="Kontak" pengantar="Ada pertanyaan tentang ITB STIKOM Bali? Kami siap membantu." />
+  <section class="wadah bagian dua">
+    <dl class="kontak">
+      <div><dt>Alamat</dt><dd>{kontak.alamat}</dd></div>
+      <div><dt>Telepon</dt><dd><a href="tel:+62361244445">{kontak.telepon}</a><br />Fax {kontak.fax}</dd></div>
+      <div>
+        <dt>Email</dt>
+        <dd>
+          Umum: <a href="mailto:info@stikom-bali.ac.id">info@stikom-bali.ac.id</a><br />
+          Pendaftaran: <a href="mailto:pmb@stikom-bali.ac.id">pmb@stikom-bali.ac.id</a><br />
+          Humas: <a href="mailto:humas@stikom-bali.ac.id">humas@stikom-bali.ac.id</a>
+        </dd>
+      </div>
+      <div><dt>Jam operasional</dt><dd>Senin sampai Jumat, 08.00–16.00<br />Sabtu, 08.00–13.00<br />Minggu dan tanggal merah tutup</dd></div>
+    </dl>
+    <form class="formulir" data-email={kontak.email} action={`mailto:${kontak.email}`} method="post" enctype="text/plain">
+      <h2>Kirim pesan</h2>
+      <p>Pesan akan terbuka di aplikasi email Anda, siap untuk dikirim.</p>
+      <label>Nama lengkap <input name="nama" autocomplete="name" required /></label>
+      <label>Nomor telepon (opsional) <input name="telepon" type="tel" autocomplete="tel" /></label>
+      <label>
+        Subjek
+        <select name="subjek" required>
+          <option value="">Pilih subjek</option>
+          <option>Informasi Pendaftaran</option>
+          <option>Program Studi</option>
+          <option>Beasiswa</option>
+          <option>Kerja Sama</option>
+          <option>Lainnya</option>
+        </select>
+      </label>
+      <label>Pesan <textarea name="pesan" rows="6" required></textarea></label>
+      <button class="tombol" type="submit">Lanjutkan di email</button>
+    </form>
+  </section>
+  <section class="wadah bagian bagian-rapat">
+    <h2>Lokasi kampus</h2>
+    <iframe class="peta" title="Peta lokasi ITB STIKOM Bali di Renon, Denpasar" src={peta} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </section>
+  <section class="wadah bagian bagian-rapat">
+    <h2>Pertanyaan yang sering diajukan</h2>
+    <div class="lipat">
+      {tanya.map(([t, j]) => <details><summary>{t}</summary><p>{j}</p></details>)}
+    </div>
+  </section>
+</Dasar>
+
+<script>
+  document.querySelector<HTMLFormElement>('.formulir')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
+    const d = new FormData(form);
+    const isi = `${d.get('pesan')}\n\n${d.get('nama')}${d.get('telepon') ? `\n${d.get('telepon')}` : ''}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(String(d.get('subjek')))}&body=${encodeURIComponent(isi)}`;
+  });
+</script>

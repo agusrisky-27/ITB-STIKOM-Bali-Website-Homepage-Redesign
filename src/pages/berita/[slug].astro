@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Dasar from '../../layouts/Dasar.astro';
+import BarisBerita from '../../components/BarisBerita.astro';
+import { kategoriBerita, tanggalPanjang } from '../../data/situs';
+
+export async function getStaticPaths() {
+  const semua = (await getCollection('berita')).sort((a, b) => +b.data.tanggal - +a.data.tanggal);
+  return semua.map((b) => ({ params: { slug: b.id }, props: { b, lain: semua.filter((x) => x.id !== b.id).slice(0, 3) } }));
+}
+const { b, lain } = Astro.props;
+const { judul, tanggal, kategori, ringkasan, gambar, alt } = b.data;
+const { Content } = await render(b);
+---
+
+<Dasar judul={judul} deskripsi={ringkasan} gambar={gambar.src}>
+  <article class="wadah artikel">
+    <a class="tautan" href="/berita">Semua berita</a>
+    <h1>{judul}</h1>
+    <p class="berita-info"><time datetime={tanggal.toISOString().slice(0, 10)}>{tanggalPanjang(tanggal)}</time> <span>{kategoriBerita[kategori]}</span></p>
+    <Image class:list={['artikel-foto', { 'foto-tegak': gambar.height > gambar.width }]} src={gambar} {alt} widths={[480, 900, 1500]} sizes="(min-width: 64rem) 60rem, 100vw" loading="eager" />
+    <div class="prosa"><Content /></div>
+  </article>
+  <section class="wadah bagian">
+    <h2>Berita lainnya</h2>
+    <div class="berita-daftar">{lain.map((x) => <BarisBerita berita={x} />)}</div>
+  </section>
+</Dasar>

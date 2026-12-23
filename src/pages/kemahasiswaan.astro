@@ -1,0 +1,97 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import Poin from '../components/Poin.astro';
+import { ormawa, strategi, tugas } from '../data/kemahasiswaan';
+const ukm = ormawa.filter(([n]) => n.startsWith('UKM ')).map(([n, t]) => [n.slice(4), t]);
+const himpunan = ormawa.filter(([n]) => !n.startsWith('UKM '));
+const struktur = [
+  ['Direktur', 'IGKG Puritan Wijaya ADH, S.Kom., MMSI'],
+  ['Koordinator Kemahasiswaan', 'I Gusti Ngurah Wikranta Arsa, S.Kom., M.Cs'],
+  ['Staf Kemahasiswaan', 'Ida Ayu Mirah Cahya Dewi, S.Kom., M.Kom'],
+  ['Staf Kemahasiswaan', 'I Putu Agus Ari Mahendra, S.Kom'],
+];
+const alurSkkm = [
+  ['Mahasiswa', 'Menyertakan sertifikat atau piagam yang diperoleh selama perkuliahan.'],
+  ['Mahasiswa', 'Membawa sertifikat atau piagam serta buku SKKM ke ruangan BEM.'],
+  ['BEM', 'Menginputkan poin sertifikat atau piagam ke dalam buku SKKM.'],
+  ['Mahasiswa', 'Membawa buku SKKM dan sertifikat atau piagam yang sudah diinputkan BEM ke ruangan kemahasiswaan.'],
+  ['Bagian Kemahasiswaan', 'Memeriksa kembali sertifikat atau piagam dan buku SKKM sebelum disahkan.'],
+];
+---
+
+<Dasar judul="Kemahasiswaan" deskripsi="Organisasi, UKM, SKKM, dan fasilitas mahasiswa ITB STIKOM Bali.">
+  <JudulHalaman judul="Kemahasiswaan" pengantar="Wadah segala bentuk kegiatan ekstrakurikuler yang berhubungan dengan perkembangan soft skill mahasiswa." />
+
+  <section class="wadah bagian">
+    <div class="bagian-kepala">
+      <h2>Unit Kegiatan Mahasiswa</h2>
+      <p>Kembangkan potensi dan bakat Anda. <a href="/kontak">Hubungi kami</a> untuk bergabung.</p>
+    </div>
+    <ul class="ukm">{ukm.map(([n, t]) => <li><strong>{n}</strong> {t !== n && <span>{t}</span>}</li>)}</ul>
+    <h3>Perwakilan dan himpunan</h3>
+    <ul class="ukm">{himpunan.map(([n, t]) => <li><strong>{n}</strong> <span>{t}</span></li>)}</ul>
+  </section>
+
+  <section class="wadah bagian bagian-rapat">
+    <h2>Prestasi mahasiswa</h2>
+    <Poin isi={[
+      ['Juara 1 Kompetisi Fotografi Jurnalistik Nasional', 'UKM HIMATOGRAPHY meraih juara pertama dalam lomba fotografi tingkat nasional, Desember 2025.'],
+      ['Best Performance Charity Night 2025', 'UKM Dance of STIKOM mendapat penghargaan penampilan terbaik, November 2025.'],
+      ['Juara 2 Hackathon Regional Bali', 'Tim dari Coding Club berhasil meraih runner up dalam kompetisi coding, Oktober 2025.'],
+      ['Best Cultural Performance', 'UKM Tari Tradisional menjadi yang terbaik di Festival Budaya Bali.'],
+    ]} />
+  </section>
+
+  <section class="skkm" id="skkm">
+    <div class="wadah bagian">
+      <div class="bagian-kepala">
+        <h2>SKKM, Satuan Kredit Kegiatan Mahasiswa</h2>
+        <p>Pengakuan dan penilaian terhadap kegiatan yang diikuti mahasiswa, dalam bentuk kredit sesuai jenis dan pelaksanaannya.</p>
+      </div>
+      <div class="dua">
+        <div class="prosa">
+          <p>Tujuan SKKM adalah meningkatkan peranan dan partisipasi aktif mahasiswa dalam setiap kegiatan kemahasiswaan dalam rangka peningkatan wawasan akademis dan non akademis, meningkatkan rasa kebersamaan dan persaudaraan antar mahasiswa, serta memberikan penghargaan atas partisipasi aktif mahasiswa.</p>
+          <p>SKKM wajib bagi seluruh mahasiswa yang akan mengikuti Ujian Akhir. Untuk memperoleh pengesahan bebas administrasi, mahasiswa menunjukkan Buku SKKM dengan poin yang sudah dipenuhi dari kegiatan wajib dan kegiatan pilihan.</p>
+          <ul class="angka">
+            <li><strong>50 poin</strong> kegiatan pilihan untuk S1</li>
+            <li><strong>32 poin</strong> kegiatan pilihan untuk D3</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Alur pengajuan</h3>
+          <ol class="langkah langkah-tegak">{alurSkkm.map(([n, t]) => <li><h4>{n}</h4><p>{t}</p></li>)}</ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wadah bagian">
+    <h2>Fasilitas mahasiswa</h2>
+    <Poin isi={[
+      ['Ruang kuliah modern', 'Ruang kuliah ber-AC dengan fasilitas multimedia lengkap.'],
+      ['Laboratorium komputer', 'Lab komputer dengan perangkat terbaru dan koneksi internet cepat.'],
+      ['Perpustakaan digital', 'Koleksi buku dan jurnal digital yang dapat diakses 24/7.'],
+      ['WiFi kampus', 'WiFi gratis dengan kecepatan tinggi di seluruh area kampus.'],
+      ['Kantin dan kafe', 'Menu bervariasi dengan harga terjangkau.'],
+      ['Fasilitas olahraga', 'Lapangan olahraga dan ruang fitness untuk mahasiswa.'],
+      ['Musholla', 'Tempat ibadah yang nyaman untuk seluruh sivitas akademika.'],
+      ['Area parkir luas', 'Parkir motor dan mobil yang aman dan terorganisir.'],
+    ]} />
+  </section>
+
+  <section class="wadah bagian bagian-rapat dua">
+    <div>
+      <h2>Bagian Kemahasiswaan</h2>
+      <dl class="kontak">{struktur.map(([j, n]) => <div><dt>{j}</dt><dd>{n}</dd></div>)}</dl>
+      <p>Membawahi <a href="/BEM">BEM</a> dan <a href="/DPM">DPM</a>.</p>
+    </div>
+    <div>
+      <h2>Tugas dan strategi</h2>
+      <div class="lipat">
+        <details><summary>Tugas kemahasiswaan</summary><ul>{tugas.map((x) => <li>{x}</li>)}</ul></details>
+        {strategi.map(([n, isi]) => <details><summary>Strategi: {n}</summary><ul>{isi.map((x) => <li>{x}</li>)}</ul></details>)}
+      </div>
+    </div>
+  </section>
+</Dasar>

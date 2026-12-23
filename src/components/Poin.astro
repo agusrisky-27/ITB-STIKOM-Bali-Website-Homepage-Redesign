@@ -1,0 +1,8 @@
+---
+interface Props { isi: string[][] }
+const { isi } = Astro.props;
+---
+
+<dl class="poin">
+  {isi.map(([nama, teks]) => <div><dt>{nama}</dt><dd>{teks}</dd></div>)}
+</dl>

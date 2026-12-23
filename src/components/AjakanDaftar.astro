@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import lari from '../assets/stikoman-lari.png';
+import { DAFTAR, alurPendaftaran } from '../data/situs';
+---
+
+<section class="ajakan">
+  <div class="wadah ajakan-isi">
+    <div>
+      <h2>Empat langkah untuk jadi mahasiswa</h2>
+      <ol class="langkah">
+        {alurPendaftaran.map(([nama, teks]) => <li><h3>{nama}</h3><p>{teks}</p></li>)}
+      </ol>
+      <a class="tombol tombol-gelap" href={DAFTAR}>Daftar sekarang</a>
+    </div>
+    <Image class="ajakan-maskot" src={lari} alt="" width={460} densities={[1, 2]} />
+  </div>
+</section>

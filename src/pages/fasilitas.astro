@@ -1,0 +1,29 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import JudulHalaman from '../components/JudulHalaman.astro';
+import Poin from '../components/Poin.astro';
+---
+
+<Dasar judul="Fasilitas kampus" deskripsi="Fasilitas dan keunggulan ITB STIKOM Bali untuk pendidikan, inovasi, dan pengembangan mahasiswa.">
+  <JudulHalaman judul="Fasilitas kampus" pengantar="Dukungan lengkap untuk pendidikan, inovasi, dan pengembangan mahasiswa." />
+  <section class="wadah bagian">
+    <h2>Untuk belajar dan berkarya</h2>
+    <Poin isi={[
+      ['Gedung dan laboratorium', 'Gedung kampus mewah dan modern dengan ruang kuliah nyaman serta laboratorium lengkap seperti Robotic, Mobile Programming, Web Programming, Networking, Seni dan Budaya, dan lainnya.'],
+      ['Cyberpreneurship Campus', 'Kampus berbasis kewirausahaan digital dengan fasilitas inkubator bisnis yang lengkap dan modern untuk pengembangan startup mahasiswa.'],
+      ['Unit Kegiatan Mahasiswa', 'Lebih dari 30 UKM akademik dan non-akademik yang aktif dan berprestasi di tingkat nasional.'],
+      ['Dosen profesional', 'Didukung oleh dosen bergelar S3 dan S2 yang kompeten di bidang Teknologi Informasi dan ilmu pendukung lainnya.'],
+      ['Pelayanan prima', 'Pelayanan akademik dan non-akademik oleh staf dan manajemen yang ramah, profesional, dan bersahabat.'],
+    ]} />
+  </section>
+  <section class="wadah bagian bagian-rapat">
+    <h2>Untuk masa depan lulusan</h2>
+    <Poin isi={[
+      ['Double akreditasi', 'Satu-satunya perguruan tinggi ICT yang memperoleh Akreditasi Internasional dan Akreditasi Nasional B dari BAN-PT untuk seluruh program studi.'],
+      ['Kelas internasional', 'Perguruan tinggi pertama dan satu-satunya di Bali yang menyelenggarakan Kelas Internasional melalui Dual Degree Program dan Sandwich Program.'],
+      ['Sertifikasi internasional', 'Lulusan dibekali sertifikasi kompetensi internasional seperti Microsoft, CISCO, TOEFL, dan sertifikasi profesional lainnya.'],
+      ['Daya serap lulusan', 'Lulusan memiliki daya serap yang sangat cepat di dunia industri, bahkan banyak yang telah direkrut sebelum resmi lulus.'],
+      ['Perguruan tinggi terbaik', 'Terpilih sebagai perguruan tinggi tercerdas dan terbaik 3 kali berturut-turut di Bali dan Nusa Tenggara.'],
+    ]} />
+  </section>
+</Dasar>

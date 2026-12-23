@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/gabarito';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '../styles/global.css';
+import Kepala from '../components/Kepala.astro';
+import Kaki from '../components/Kaki.astro';
+
+interface Props {
+  judul: string;
+  deskripsi: string;
+  gambar?: string;
+}
+const { judul, deskripsi, gambar } = Astro.props;
+const kanonis = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/', Astro.site);
+---
+
+<!doctype html>
+<!--
+Nama  : I Putu Agus Risky Suardana Putra
+NIM   : 24004011
+Kelas : BB244
+-->
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judul} | ITB STIKOM Bali</title>
+    <meta name="description" content={deskripsi} />
+    <meta name="theme-color" content="#185791" />
+    <link rel="canonical" href={kanonis} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:url" content={kanonis} />
+    {gambar && <meta property="og:image" content={new URL(gambar, Astro.site)} />}
+  </head>
+  <body>
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    <Kepala />
+    <main id="isi"><slot /></main>
+    <Kaki />
+  </body>
+</html>
