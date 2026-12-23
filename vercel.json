@@ -8,7 +8,7 @@
     { "source": "/home(\\.html)?", "destination": "/", "permanent": true },
     { "source": "/visi&misi(\\.html)?", "destination": "/visi-misi", "permanent": true },
     { "source": "/program-studi2(\\.html)?", "destination": "/program-studi#bisnis-vokasi", "permanent": true },
-    { "source": "/berita&pengumuman2?(\\.html)?", "destination": "/berita", "permanent": true },
+    { "source": "/berita&pengumuman(2)?(\\.html)?", "destination": "/berita", "permanent": true },
     { "source": "/berita-detail-1(\\.html)?", "destination": "/berita/benchmarking-iahn-mpu-kuturan", "permanent": true },
     { "source": "/berita-detail-2(\\.html)?", "destination": "/berita/himatography-presslist-15", "permanent": true },
     { "source": "/berita-detail-3(\\.html)?", "destination": "/berita/natal-pmk-2025", "permanent": true },
